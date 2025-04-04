@@ -63,12 +63,20 @@ VALUES (
   2
 );
 
+DROP TABLE author;
+
 CREATE TABLE author (
   id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
   name VARCHAR(50),
   email VARCHAR(100),
   password VARCHAR(255)
 ) DEFAULT CHARACTER SET utf8mb4 ENGINE=InnoDB;
+
+# password value: admin
+INSERT INTO `author` (`name`, `email`, `password`)
+VALUES 
+  ('Kevin Yank', 'thatguy@kevinyank.com', '$2a$10$KYwItQF57di5y5xRb64/JerKorNwfdOUrTEH3bk5OWXv.PJb.nM/G'),
+  ('Tom Butler', 'tom@r.je', '$2a$10$NlmyUUg8.pTGfQP1a9vS5OuNqrN97pE7N7nQFkYallAyGsZZ2qmue');
 
 CREATE TABLE `ijdb`.`category` (
     `id` INT NOT NULL AUTO_INCREMENT,

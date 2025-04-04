@@ -9,14 +9,18 @@
 		<p><?= $totalJokes ?> jokes have been submitted to the Internet Joke Database.</p>
 		<?php foreach ($jokes as $joke): ?>
 		<blockquote>
-			<p>
-				<?= htmlspecialchars($joke->joketext, ENT_QUOTES, 'UTF-8') ?>
-				<?php $date = new DateTime($joke->jokedate); ?>
+			<div class="joke">
+			<?= (new \Ninja\Markdown($joke->joketext))->toHtml() ?>
+			</div>
 
+			<div class="author">
+				<?php $date = new DateTime($joke->jokedate); ?>
 				(by <a href="mailto:<?= htmlspecialchars($joke->getAuthor()->email, ENT_QUOTES, 'UTF-8') ?>">
 					<?= htmlspecialchars($joke->getAuthor()->name, ENT_QUOTES, 'UTF-8') ?>
 				</a> on <?=$date->format('jS F Y')?>)
+			</div>
 
+				<div class="actions">
 				<?php if ($user): ?>
 					<?php if (empty($joke) || $user->isTheAuthor($joke->authorid)
 							|| $user->hasPermission(\Ijdb\Entity\Author::EDIT_JOKE)): ?>
@@ -30,9 +34,8 @@
 						<input type="submit" value="Delete">
 					</form>
 					<?php endif; ?>
-
 				<?php endif; ?>
-			</p>
+				</div>
 		</blockquote>
 		<?php endforeach ?>
 	</div>

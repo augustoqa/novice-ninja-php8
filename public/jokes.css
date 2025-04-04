@@ -102,7 +102,7 @@ blockquote {
 }
 blockquote p {
 	display: table-cell;
-	width: 90%;
+	width: 70%;
 	vertical-align: top;
 }
 blockquote form {
