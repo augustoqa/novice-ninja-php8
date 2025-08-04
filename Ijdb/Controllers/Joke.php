@@ -28,7 +28,7 @@ class Joke {
 			$category = $this->categoriesTable->find('id', $categoryId)[0];
 			$jokes = $category->getJokes();
 		} else {
-	    	$jokes = $this->jokesTable->findAll();
+	    	$jokes = $this->jokesTable->findAll('jokedate DESC');
 		}
 		
 	    $totalJokes =  $this->jokesTable->total();

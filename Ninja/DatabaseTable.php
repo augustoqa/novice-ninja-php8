@@ -13,8 +13,13 @@ class DatabaseTable {
 	{
 	}
 
-	public function findAll() {
-		$stmt = $this->pdo->prepare("SELECT * FROM `{$this->table}`");
+	public function findAll($orderBy = null) {
+		$query = "SELECT * FROM `{$this->table}`";
+		if ($orderBy != null) {
+			$query .= " ORDER BY {$orderBy}";
+		}
+
+		$stmt = $this->pdo->prepare($query);
 		$stmt->execute();
 
 		return $stmt->fetchAll(
