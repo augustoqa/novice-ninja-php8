@@ -13,10 +13,18 @@ class DatabaseTable {
 	{
 	}
 
-	public function findAll($orderBy = null) {
+	public function findAll(string $orderBy = null, int $limit = 0, int $offset = 0) {
 		$query = "SELECT * FROM `{$this->table}`";
 		if ($orderBy != null) {
 			$query .= " ORDER BY {$orderBy}";
+		}
+
+		if ($limit > 0) {
+			$query .= " LIMIT {$limit}";
+		}
+
+		if ($offset > 0) {
+			$query .= " OFFSET {$offset}";
 		}
 
 		$stmt = $this->pdo->prepare($query);
@@ -29,16 +37,38 @@ class DatabaseTable {
 		);
 	}
 
-	public function total()
+	public function total(string $field = null, string $value = null)
 	{
-		$stmt = $this->pdo->prepare("SELECT COUNT(*) FROM `{$this->table}`");
-		$stmt->execute();
+		$query = "SELECT COUNT(*) FROM `{$this->table}`";
+		$parameters = [];
+
+		if (!empty($field)) {
+			$query .= "WHERE `{$field}` = :value";
+			$parameters = ['value' => $value];
+		}
+
+		$stmt = $this->pdo->prepare($query);
+		$stmt->execute($parameters);
 
 		return $stmt->fetch()[0];
 	}
 
-	public function find($field, $value) {
-		$stmt = $this->pdo->prepare("SELECT * FROM `{$this->table}` WHERE `{$field}` = :value");
+	public function find(string $field, string $value, string $orderBy = null, int $limit = 0, int $offset = 0) {
+		$query = "SELECT * FROM `{$this->table}` WHERE `{$field}` = :value";
+
+		if ($orderBy != null) {
+			$query .= " ORDER BY {$orderBy}";
+		}
+
+		if ($limit > 0) {
+			$query .= " LIMIT {$limit}";
+		}
+
+		if ($offset > 0) {
+			$query .= " OFFSET {$offset}";
+		}
+
+		$stmt = $this->pdo->prepare($query);
 
 		$stmt->execute(['value' => $value]);
 

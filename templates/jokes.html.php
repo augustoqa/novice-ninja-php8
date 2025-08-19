@@ -38,5 +38,26 @@
 				</div>
 		</blockquote>
 		<?php endforeach ?>
+
+		Select page:
+		<?php 
+		// Calculate the number of pages
+		$numPages = ceil($totalJokes/10);
+
+		$sectionCategoryUrl = $categoryId ? "/{$categoryId}/" : "";
+
+		// Display a link for each page
+		for ($i=1; $i <= $numPages; $i++):
+			if ($i == $currentPage):
+		?>
+			<a class="currentpage" href="/joke/list<?= $sectionCategoryUrl ?>?page=<?=$i?>">
+				<?=$i?>		
+			</a>
+			<?php else: ?>
+			<a href="/joke/list<?= $sectionCategoryUrl ?>?page=<?=$i?>">
+				<?=$i?>		
+			</a>
+			<?php endif; ?>
+		<?php endfor; ?>
 	</div>
 </div>

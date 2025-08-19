@@ -22,16 +22,20 @@ class Joke {
 		];
 	}
 
-	public function list($categoryId = null)
+	public function list(mixed $categoryId = null)
 	{	
+		$page = ($_GET['page'] ?? 1) * 1;
+		$offset = ($page - 1) * 10;
+
 		if (isset($categoryId)) {
 			$category = $this->categoriesTable->find('id', $categoryId)[0];
-			$jokes = $category->getJokes();
+			$jokes = $category->getJokes(10, $offset);
+			$totalJokes = $category->getNumJokes();
 		} else {
-	    	$jokes = $this->jokesTable->findAll('jokedate DESC');
+	    	$jokes = $this->jokesTable->findAll('jokedate DESC', 10, $offset);
+	    	$totalJokes =  $this->jokesTable->total();
 		}
 		
-	    $totalJokes =  $this->jokesTable->total();
 	    $user = $this->authentication->getUser();
 
 	    return [
@@ -42,6 +46,8 @@ class Joke {
 				'jokes'      => $jokes,
 				'user'	 => $user,
 				'categories' => $this->categoriesTable->findAll(),
+				'currentPage' => $page,
+				'categoryId' => $categoryId
 	    	]
 	    ];
 	}
